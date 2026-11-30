@@ -1,0 +1,189 @@
+{
+  "panel": {
+    "title": "Hyprland Devices"
+  },
+  "widget": {
+    "tooltip": "Mouse and touchpad settings"
+  },
+  "settings": {
+    "settings_path": {
+      "label": "Generated settings file",
+      "description": "Written by this plugin. Keep it directly inside ~/.config/hypr so Hyprland can require it by name."
+    },
+    "config_path": {
+      "label": "Hyprland Lua config",
+      "description": "The hyprland.lua that gets the require line during setup."
+    }
+  },
+  "ui": {
+    "device_default": "Device default",
+    "on": "On",
+    "off": "Off",
+    "empty": "(empty)",
+    "online": "online",
+    "offline": "offline",
+    "overrides": "{n} overrides",
+    "kind_manual_warning": "The name suggests {auto}, but this device is treated as {kind}.",
+    "manual_kind": "manual type",
+    "address": "address {address}",
+    "same_physical": "Same physical device as {other}; it is configured separately.",
+    "treat_touchpad": "Treat as touchpad",
+    "treat_touchpad_help": "Off forces mouse; the arrow restores the automatic type. Devices are never merged.",
+    "auto_kind": "Back to automatic type",
+    "copy_name": "Copy device name",
+    "refresh": "Refresh devices",
+    "close": "Close",
+    "override": "Override",
+    "reset_to_inherit": "Reset to inherit",
+    "reset_hint": "Applies immediately if the setup is loaded.",
+    "reset_device": "Reset device",
+    "reset_all": "Reset all",
+    "revert": "Revert last apply",
+    "revert_hint": "Restore the files saved before the last apply ({path}).",
+    "apply": "Apply",
+    "discard": "Discard",
+    "no_changes": "No unsaved changes",
+    "unsaved": "{n} unsaved changes",
+    "setup_first": "Set up the config file before applying.",
+    "no_devices": "No pointer devices found. Connect one or refresh.",
+    "read_error": "Could not read devices: {error}",
+    "globals_error": "Could not read global defaults: {error}",
+    "handwritten": "{n} handwritten hl.device block(s) outside the generated file",
+    "collapse": "Collapse",
+    "expand": "Expand"
+  },
+  "kind": {
+    "mouse": "Mouse",
+    "touchpad": "Touchpad"
+  },
+  "group": {
+    "device": "Device",
+    "speed": "Speed and acceleration",
+    "scrolling": "Scrolling",
+    "buttons": "Buttons",
+    "touchpad": "Touchpad",
+    "advanced": "Advanced",
+    "touchpad_note": "touchpad options",
+    "touchpad_help": "Shown because this is treated as a touchpad. Options are only written when overridden."
+  },
+  "opt": {
+    "enabled": "Enabled",
+    "sensitivity": "Sensitivity",
+    "accel_profile": "Acceleration profile",
+    "scroll_factor": "Scroll factor",
+    "natural_scroll": "Natural scroll",
+    "scroll_method": "Scroll method",
+    "scroll_button": "Scroll button",
+    "scroll_button_lock": "Scroll button lock",
+    "scroll_points": "Scroll points",
+    "left_handed": "Left-handed",
+    "middle_button_emulation": "Middle button emulation",
+    "tap_to_click": "Tap to click",
+    "tap_and_drag": "Tap and drag",
+    "tap_button_map": "Tap button map",
+    "drag_lock": "Drag lock",
+    "drag_3fg": "Three-finger drag",
+    "clickfinger_behavior": "Clickfinger behavior",
+    "disable_while_typing": "Disable while typing",
+    "flip_x": "Flip X",
+    "flip_y": "Flip Y",
+    "rotation": "Rotation",
+    "tags": "Tags"
+  },
+  "desc": {
+    "enabled": "Off removes the device from Hyprland's pointer handling.",
+    "sensitivity": "-1 to 1. 0 is the device default speed.",
+    "accel_profile": "adaptive scales with speed, flat is linear, custom reads scroll_points and the custom profile string.",
+    "scroll_factor": "Multiplier for scroll distance. 1 is unchanged.",
+    "natural_scroll": "Content follows the fingers instead of the wheel direction.",
+    "scroll_method": "Two fingers, edge, on a mouse button, or disabled.",
+    "scroll_button": "Button that starts on_button_down scrolling; 0 disables it.",
+    "scroll_button_lock": "Keep scrolling after releasing the button.",
+    "scroll_points": "Space-separated: <step> <points...>. Only used with accel_profile = custom.",
+    "left_handed": "Swap primary and secondary buttons.",
+    "middle_button_emulation": "Three-finger tap or both buttons emulate the middle button.",
+    "tap_to_click": "A tap on the touchpad is a click.",
+    "tap_and_drag": "Tap, then move to drag.",
+    "tap_button_map": "lrm: left/right/middle, lmr: left/middle/right.",
+    "drag_lock": "Off, timeout, or sticky after the finger lifts.",
+    "drag_3fg": "Three-finger drag: off, timeout, or sticky.",
+    "clickfinger_behavior": "Use the number of fingers instead of button areas.",
+    "disable_while_typing": "Ignore touchpad input while a keyboard is in use.",
+    "flip_x": "Mirror the horizontal axis.",
+    "flip_y": "Mirror the vertical axis.",
+    "rotation": "Degrees, 0 to 359.",
+    "tags": "Passed to Hyprland unchanged."
+  },
+  "choice": {
+    "accel_profile": {
+      "adaptive": "Adaptive",
+      "flat": "Flat",
+      "custom": "Custom"
+    },
+    "scroll_method": {
+      "2fg": "Two fingers",
+      "edge": "Edge",
+      "on_button_down": "On button",
+      "no_scroll": "Disabled"
+    },
+    "tap_button_map": {
+      "lrm": "Left, right, middle",
+      "lmr": "Left, middle, right"
+    }
+  },
+  "enum": {
+    "drag_lock": {
+      "0": "Off",
+      "1": "Timeout",
+      "2": "Sticky"
+    },
+    "drag_3fg": {
+      "0": "Off",
+      "1": "Timeout",
+      "2": "Sticky"
+    }
+  },
+  "setup": {
+    "title": "One-time setup",
+    "checking": "Checking whether Hyprland loaded the file...",
+    "loaded": "Hyprland loaded {module}.",
+    "working": "Adding the require line and reloading Hyprland...",
+    "ask": "Set up adds one require line to {conf} and creates the generated file. A timestamped backup is written first.",
+    "no_lua": "This plugin needs Hyprland's Lua config. hyprland.conf alone is not enough; migrate the config or add the require line yourself.",
+    "not_loaded": "Hyprland did not load the generated file after the reload. Check the require line and Hyprland's errors.",
+    "custom_path": "{file} is not directly in ~/.config/hypr. Hyprland cannot require it by name there; move it to ~/.config/hypr and use Set up.",
+    "failed": "Setup failed: {reason}",
+    "hide_manual": "Hide manual steps",
+    "manual": "Manual steps",
+    "auto": "Set up",
+    "step1": "1. Create the generated file:",
+    "step2": "2. Add this line at the end of {conf}:",
+    "step3": "3. Reload Hyprland: hyprctl reload",
+    "backup": "Setup backup: {path}"
+  },
+  "banner": {
+    "applying": "Writing the file and reloading Hyprland...",
+    "verifying": "Checking the revision and Hyprland's config errors...",
+    "applied": "Applied and verified.",
+    "reverting": "Restoring the previous file...",
+    "reverted": "Reverted to the previous apply.",
+    "failed": "Not applied: {reason}",
+    "rolled_back": "The previous file was restored.",
+    "dismiss": "Dismiss"
+  },
+  "reason": {
+    "invalid_draft": "The draft is not valid.",
+    "custom_path": "The generated file is not directly in ~/.config/hypr.",
+    "not_loaded": "Hyprland has not loaded the generated file.",
+    "config_unreadable": "Hyprland's config errors cannot be read.",
+    "write": "The file could not be written.",
+    "syntax": "The generated file does not parse.",
+    "reload_failed": "hyprctl reload failed.",
+    "timeout": "The new revision did not appear in time.",
+    "config_error": "Hyprland reports: {error}",
+    "state_write": "state.json could not be written.",
+    "no_backup": "There is no backup to revert to.",
+    "backup_missing": "The backup files are missing.",
+    "revert_write": "The previous file could not be restored."
+  }
+}

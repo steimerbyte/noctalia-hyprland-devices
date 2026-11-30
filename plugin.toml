@@ -1,0 +1,42 @@
+id           = "simon/hyprland-devices"
+name         = "Hyprland Devices"
+version      = "0.1.0"
+plugin_api   = 43
+author       = "simon"
+license      = "MIT"
+icon         = "mouse"
+description  = "Per-device mouse and touchpad settings for Hyprland's Lua config, applied through one generated file."
+dependencies = ["hyprland", "lua", "util-linux"]
+tags         = ["hyprland", "panel", "bar", "input", "devices", "service", "utility"]
+
+[[setting]]
+key             = "settings_path"
+type            = "file"
+label_key       = "settings.settings_path.label"
+description_key = "settings.settings_path.description"
+default         = "~/.config/hypr/noctalia-device-settings.lua"
+extensions      = [".lua"]
+
+[[setting]]
+key             = "config_path"
+type            = "file"
+label_key       = "settings.config_path.label"
+description_key = "settings.config_path.description"
+default         = "~/.config/hypr/hyprland.lua"
+extensions      = [".lua"]
+
+[[service]]
+id    = "service"
+entry = "service.luau"
+
+[[widget]]
+id    = "button"
+entry = "widget.luau"
+
+[[panel]]
+id        = "panel"
+entry     = "panel.luau"
+width     = 960
+height    = 760
+placement = "floating"
+position  = "center"

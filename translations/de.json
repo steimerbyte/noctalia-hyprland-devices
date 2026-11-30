@@ -1,0 +1,189 @@
+{
+  "panel": {
+    "title": "Hyprland-Geräte"
+  },
+  "widget": {
+    "tooltip": "Maus- und Touchpad-Einstellungen"
+  },
+  "settings": {
+    "settings_path": {
+      "label": "Generierte Einstellungsdatei",
+      "description": "Wird von diesem Plugin geschrieben. Lege sie direkt in ~/.config/hypr ab, damit Hyprland sie per Namen requiren kann."
+    },
+    "config_path": {
+      "label": "Hyprland-Lua-Konfiguration",
+      "description": "Die hyprland.lua, die beim Einrichten die require-Zeile bekommt."
+    }
+  },
+  "ui": {
+    "device_default": "Geräte-Standard",
+    "on": "An",
+    "off": "Aus",
+    "empty": "(leer)",
+    "online": "online",
+    "offline": "offline",
+    "overrides": "{n} Überschreibungen",
+    "kind_manual_warning": "Der Name deutet auf {auto}, das Gerät wird aber als {kind} behandelt.",
+    "manual_kind": "manueller Typ",
+    "address": "Adresse {address}",
+    "same_physical": "Gleiches physisches Gerät wie {other}; es wird getrennt konfiguriert.",
+    "treat_touchpad": "Als Touchpad behandeln",
+    "treat_touchpad_help": "Aus erzwingt Maus; der Pfeil stellt die Automatik wieder her. Geräte werden nie zusammengelegt.",
+    "auto_kind": "Zurück zum automatischen Typ",
+    "copy_name": "Gerätenamen kopieren",
+    "refresh": "Geräte aktualisieren",
+    "close": "Schließen",
+    "override": "Überschreiben",
+    "reset_to_inherit": "Auf Vererbt zurücksetzen",
+    "reset_hint": "Wird sofort angewendet, wenn das Setup geladen ist.",
+    "reset_device": "Gerät zurücksetzen",
+    "reset_all": "Alles zurücksetzen",
+    "revert": "Letztes Anwenden rückgängig",
+    "revert_hint": "Stellt die Dateien vor dem letzten Anwenden wieder her ({path}).",
+    "apply": "Anwenden",
+    "discard": "Verwerfen",
+    "no_changes": "Keine ungespeicherten Änderungen",
+    "unsaved": "{n} ungespeicherte Änderungen",
+    "setup_first": "Richte zuerst die Konfigurationsdatei ein.",
+    "no_devices": "Keine Zeigegeräte gefunden. Verbinde eines oder aktualisiere.",
+    "read_error": "Geräte nicht lesbar: {error}",
+    "globals_error": "Globale Standardwerte nicht lesbar: {error}",
+    "handwritten": "{n} handschriftliche hl.device-Blöcke außerhalb der generierten Datei",
+    "collapse": "Einklappen",
+    "expand": "Ausklappen"
+  },
+  "kind": {
+    "mouse": "Maus",
+    "touchpad": "Touchpad"
+  },
+  "group": {
+    "device": "Gerät",
+    "speed": "Geschwindigkeit und Beschleunigung",
+    "scrolling": "Scrollen",
+    "buttons": "Tasten",
+    "touchpad": "Touchpad",
+    "advanced": "Erweitert",
+    "touchpad_note": "Touchpad-Optionen",
+    "touchpad_help": "Sichtbar, weil das Gerät als Touchpad gilt. Geschrieben wird nur, was du überschreibst."
+  },
+  "opt": {
+    "enabled": "Aktiviert",
+    "sensitivity": "Empfindlichkeit",
+    "accel_profile": "Beschleunigungsprofil",
+    "scroll_factor": "Scroll-Faktor",
+    "natural_scroll": "Natürliches Scrollen",
+    "scroll_method": "Scroll-Methode",
+    "scroll_button": "Scroll-Taste",
+    "scroll_button_lock": "Scroll-Taste festhalten",
+    "scroll_points": "Scroll-Punkte",
+    "left_handed": "Linkshänder",
+    "middle_button_emulation": "Mittlere Taste emulieren",
+    "tap_to_click": "Tippen klickt",
+    "tap_and_drag": "Tippen und ziehen",
+    "tap_button_map": "Tipp-Tastenbelegung",
+    "drag_lock": "Drag-Lock",
+    "drag_3fg": "Drei-Finger-Ziehen",
+    "clickfinger_behavior": "Clickfinger-Verhalten",
+    "disable_while_typing": "Beim Tippen deaktivieren",
+    "flip_x": "X spiegeln",
+    "flip_y": "Y spiegeln",
+    "rotation": "Rotation",
+    "tags": "Tags"
+  },
+  "desc": {
+    "enabled": "Aus nimmt das Gerät aus Hyprlands Zeigerverarbeitung.",
+    "sensitivity": "-1 bis 1. 0 ist die Standardgeschwindigkeit des Geräts.",
+    "accel_profile": "adaptive skaliert mit der Geschwindigkeit, flat ist linear, custom liest scroll_points und die eigene Profilzeichenkette.",
+    "scroll_factor": "Multiplikator für die Scrollstrecke. 1 lässt alles unverändert.",
+    "natural_scroll": "Der Inhalt folgt den Fingern statt der Radrichtung.",
+    "scroll_method": "Zwei Finger, Rand, auf einer Maustaste oder aus.",
+    "scroll_button": "Taste, die on_button_down-Scrollen startet; 0 schaltet es ab.",
+    "scroll_button_lock": "Scrollt nach dem Loslassen der Taste weiter.",
+    "scroll_points": "Leerzeichengetrennt: <step> <points…>. Nur mit accel_profile = custom wirksam.",
+    "left_handed": "Tauscht primäre und sekundäre Taste.",
+    "middle_button_emulation": "Drei-Finger-Tipp oder beide Tasten emulieren die mittlere Taste.",
+    "tap_to_click": "Ein Tipp auf das Touchpad ist ein Klick.",
+    "tap_and_drag": "Tippen, dann bewegen, um zu ziehen.",
+    "tap_button_map": "lrm: links/rechts/Mitte, lmr: links/Mitte/rechts.",
+    "drag_lock": "Aus, Zeitfenster oder haftend nach dem Abheben.",
+    "drag_3fg": "Drei-Finger-Ziehen: aus, Zeitfenster oder haftend.",
+    "clickfinger_behavior": "Nutzt die Fingerzahl statt Tastenflächen.",
+    "disable_while_typing": "Ignoriert Touchpad-Eingaben, während eine Tastatur benutzt wird.",
+    "flip_x": "Spiegelt die horizontale Achse.",
+    "flip_y": "Spiegelt die vertikale Achse.",
+    "rotation": "Grad, 0 bis 359.",
+    "tags": "Wird unverändert an Hyprland durchgereicht."
+  },
+  "choice": {
+    "accel_profile": {
+      "adaptive": "Adaptiv",
+      "flat": "Linear",
+      "custom": "Benutzerdefiniert"
+    },
+    "scroll_method": {
+      "2fg": "Zwei Finger",
+      "edge": "Rand",
+      "on_button_down": "Auf Taste",
+      "no_scroll": "Aus"
+    },
+    "tap_button_map": {
+      "lrm": "Links, rechts, Mitte",
+      "lmr": "Links, Mitte, rechts"
+    }
+  },
+  "enum": {
+    "drag_lock": {
+      "0": "Aus",
+      "1": "Zeitfenster",
+      "2": "Haftend"
+    },
+    "drag_3fg": {
+      "0": "Aus",
+      "1": "Zeitfenster",
+      "2": "Haftend"
+    }
+  },
+  "setup": {
+    "title": "Einmalige Einrichtung",
+    "checking": "Ich prüfe, ob Hyprland die Datei geladen hat…",
+    "loaded": "Hyprland hat {module} geladen.",
+    "working": "Ich ergänze die require-Zeile und lade Hyprland neu…",
+    "ask": "Einrichten ergänzt eine require-Zeile in {conf} und legt die generierte Datei an. Vorher wird ein zeitgestempeltes Backup geschrieben.",
+    "no_lua": "Dieses Plugin braucht Hyprlands Lua-Konfiguration. hyprland.conf allein reicht nicht; migriere die Konfiguration oder ergänze die require-Zeile selbst.",
+    "not_loaded": "Hyprland hat die generierte Datei nach dem Reload nicht geladen. Prüfe die require-Zeile und Hyprlands Fehler.",
+    "custom_path": "{file} liegt nicht direkt in ~/.config/hypr. Hyprland kann die Datei dort nicht per Namen requiren; verschiebe sie nach ~/.config/hypr und nutze Einrichten.",
+    "failed": "Einrichtung fehlgeschlagen: {reason}",
+    "hide_manual": "Manuelle Schritte ausblenden",
+    "manual": "Manuelle Schritte",
+    "auto": "Einrichten",
+    "step1": "1. Generierte Datei anlegen:",
+    "step2": "2. Diese Zeile ans Ende von {conf} hängen:",
+    "step3": "3. Hyprland neu laden: hyprctl reload",
+    "backup": "Setup-Backup: {path}"
+  },
+  "banner": {
+    "applying": "Ich schreibe die Datei und lade Hyprland neu…",
+    "verifying": "Ich prüfe Revision und Hyprlands Konfigurationsfehler…",
+    "applied": "Angewendet und verifiziert.",
+    "reverting": "Ich stelle die vorherige Datei wieder her…",
+    "reverted": "Auf den Stand vor dem letzten Anwenden zurückgesetzt.",
+    "failed": "Nicht angewendet: {reason}",
+    "rolled_back": "Die vorherige Datei wurde wiederhergestellt.",
+    "dismiss": "Schließen"
+  },
+  "reason": {
+    "invalid_draft": "Der Entwurf ist ungültig.",
+    "custom_path": "Die generierte Datei liegt nicht direkt in ~/.config/hypr.",
+    "not_loaded": "Hyprland hat die generierte Datei nicht geladen.",
+    "config_unreadable": "Hyprlands Konfigurationsfehler sind nicht lesbar.",
+    "write": "Die Datei konnte nicht geschrieben werden.",
+    "syntax": "Die generierte Datei lässt sich nicht parsen.",
+    "reload_failed": "hyprctl reload ist fehlgeschlagen.",
+    "timeout": "Die neue Revision erschien nicht rechtzeitig.",
+    "config_error": "Hyprland meldet: {error}",
+    "state_write": "state.json konnte nicht geschrieben werden.",
+    "no_backup": "Es gibt kein Backup zum Zurücksetzen.",
+    "backup_missing": "Die Backup-Dateien fehlen.",
+    "revert_write": "Die vorherige Datei konnte nicht wiederhergestellt werden."
+  }
+}
