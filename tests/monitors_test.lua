@@ -251,6 +251,16 @@ t.equal("drop keeps the layout valid", applyButton().props.enabled, true)
 env.onDrop("eDP-1", "eDP-1|left")
 t.equal("a drop on itself is ignored", draft().heads["eDP-1"].y, 1920)
 
+local cardZone = find("dropZone", function(p) return p.value == "DP-5|swap" end)
+t.check("a card accepts drops", cardZone ~= nil)
+
+env.onDrop("eDP-1", "DP-5|swap")
+t.equal("swap moves the dragged head to the anchor", draft().heads["eDP-1"].y, 0)
+t.equal("swap moves the anchor to the dragged position", draft().heads["DP-5"].y, 1920)
+env.onDrop("DP-5", "eDP-1|swap")
+t.equal("swapping back restores the dragged head", draft().heads["eDP-1"].y, 1920)
+t.equal("swapping back restores the anchor", draft().heads["DP-5"].y, 0)
+
 -- ---------------------------------------------------------------- auto arrange
 
 -- Dropping selects the dropped head, so pick DP-6 again.

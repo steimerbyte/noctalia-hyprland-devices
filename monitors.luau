@@ -210,7 +210,9 @@ local function snapTo(payload, anchorName, side)
   if entry == nil or anchor == nil or target == nil or payload == anchorName then return end
   local anchorRect = monitorlib.rect(anchor, target)
   local rect = monitorlib.rect(entry, head(payload))
-  if side == "left" then
+  if side == "swap" then
+    anchor.x, anchor.y, entry.x, entry.y = entry.x, entry.y, anchor.x, anchor.y
+  elseif side == "left" then
     entry.x, entry.y = anchorRect.x - rect.w, anchorRect.y
   elseif side == "right" then
     entry.x, entry.y = anchorRect.x + anchorRect.w, anchorRect.y
@@ -446,7 +448,15 @@ local function card(name)
   if entry.known == false then
     table.insert(badges, ui.label({ text = tr("mon.new"), fontSize = 10, color = "on_surface_variant" }))
   end
-  return ui.dragSource({
+  -- The card is the drop target, so dragging one card onto another swaps them
+  -- without aiming at the 30 px dock arrows.
+  return ui.dropZone({
+    key = "mon-card-" .. name,
+    accepts = { "monitor" },
+    value = name .. "|swap",
+    onDrop = "onDrop",
+    hitSlop = 4,
+  }, { ui.dragSource({
     key = "mon-" .. name,
     dragType = "monitor",
     payload = name,
@@ -484,17 +494,17 @@ local function card(name)
         maxLines = 1,
       }),
     }),
-  })
+  }) })
 end
 
 -- ------------------------------------------------------------- detail
 
 local function dockRow(anchorName)
   local sides = {
-    { "left", "arrow-narrow-left", "mon.dock_left" },
-    { "right", "arrow-narrow-right", "mon.dock_right" },
-    { "top", "arrow-narrow-up", "mon.dock_top" },
-    { "bottom", "arrow-narrow-down", "mon.dock_bottom" },
+    { "left", "arrow-narrow-left" },
+    { "right", "arrow-narrow-right" },
+    { "top", "arrow-narrow-up" },
+    { "bottom", "arrow-narrow-down" },
   }
   local zones = {}
   for _, side in ipairs(sides) do
@@ -510,7 +520,8 @@ local function dockRow(anchorName)
       fill = "surface_container/0.6",
       align = "center",
       justify = "center",
-      tooltip = tr(side[3], { anchor = anchorName }),
+      hitSlop = 6,
+      expandOnDrag = true,
     }, { ui.glyph({ name = side[2], size = 13, color = "on_surface_variant" }) }))
   end
   return ui.row({ gap = 6, align = "center", paddingV = 2 }, {
