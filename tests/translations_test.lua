@@ -43,7 +43,7 @@ local flatDe = flatten(de, "", {})
 local keys = {}
 local function add(key) keys[key] = true end
 
-for _, source in ipairs({ "panel.luau", "widget.luau", "service.luau" }) do
+for _, source in ipairs({ "panel.luau", "widget.luau", "service.luau", "monitors.luau", "widget-monitors.luau" }) do
   for key in read(source):gmatch('tr%("([^"]+)"') do
     -- Dynamic prefixes ("opt." .. key) are added from the catalog below.
     if not key:match("%.$") then add(key) end
@@ -78,7 +78,21 @@ for _, code in ipairs({
   "invalid_draft", "custom_path", "not_loaded", "config_unreadable", "write",
   "syntax", "reload_failed", "timeout", "config_error", "state_write",
   "no_backup", "backup_missing", "revert_write",
+  "mon_missing_head", "mon_unknown_head", "mon_no_enabled", "mon_position",
+  "mon_mode", "mon_scale", "mon_transform", "mon_overlap", "mon_edp_docked",
+  "mon_profile_changed", "mon_profile", "mon_no_profile", "mon_profile_missing",
+  "mon_generated", "mon_unsupported", "mon_unreadable", "mon_unmatched_output",
+  "mon_ambiguous_match", "mon_config", "mon_kanshi", "mon_mismatch", "mon_timeout",
+  "mon_write", "mon_backup", "mon_backup_missing", "mon_invalid_text",
+  "mon_no_generated",
 }) do add("reason." .. code) end
+
+-- Dynamically composed keys: "mon.transform." .. index and the reason lookup.
+for index = 0, 7 do add("mon.transform." .. tostring(index)) end
+add("mon.dock_left")
+add("mon.dock_right")
+add("mon.dock_top")
+add("mon.dock_bottom")
 
 for key in read("plugin.toml"):gmatch('_key%s*=%s*"([^"]+)"') do add(key) end
 

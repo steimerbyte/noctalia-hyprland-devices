@@ -16,14 +16,15 @@ import tomllib
 with open("plugin.toml", "rb") as f:
     m = tomllib.load(f)
 assert m["id"] == "simon/hyprland-devices", m["id"]
-assert m["version"] == "0.1.1", m["version"]
+assert m["version"] == "0.2.0", m["version"]
 assert m["plugin_api"] == 43, m["plugin_api"]
 assert m["icon"] == "mouse", m["icon"]
 assert [s["key"] for s in m["setting"]] == ["settings_path", "config_path"]
 assert m["service"][0]["entry"] == "service.luau"
-assert m["panel"][0]["entry"] == "panel.luau"
-assert m["panel"][0]["width"] > 0 and m["panel"][0]["height"] > 0
-assert m["widget"][0]["entry"] == "widget.luau"
+assert [p["entry"] for p in m["panel"]] == ["panel.luau", "monitors.luau"], m["panel"]
+for panel in m["panel"]:
+    assert panel["width"] > 0 and panel["height"] > 0
+assert [w["entry"] for w in m["widget"]] == ["widget.luau", "widget-monitors.luau"], m["widget"]
 for s in m["setting"]:
     assert s["extensions"] == [".lua"], s
 print("ok   plugin.toml parses and names every entry")
@@ -40,6 +41,10 @@ lua tests/translations_test.lua
 
 echo "== panel =="
 lua tests/panel_test.lua
+
+echo "== monitors =="
+lua tests/monitor_test.lua
+lua tests/monitors_test.lua
 
 echo "== service =="
 lua tests/service_test.lua
