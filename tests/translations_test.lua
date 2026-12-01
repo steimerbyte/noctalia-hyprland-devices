@@ -89,10 +89,6 @@ for _, code in ipairs({
 
 -- Dynamically composed keys: "mon.transform." .. index and the reason lookup.
 for index = 0, 7 do add("mon.transform." .. tostring(index)) end
-add("mon.dock_left")
-add("mon.dock_right")
-add("mon.dock_top")
-add("mon.dock_bottom")
 
 for key in read("plugin.toml"):gmatch('_key%s*=%s*"([^"]+)"') do add(key) end
 

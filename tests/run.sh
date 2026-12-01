@@ -16,7 +16,7 @@ import tomllib
 with open("plugin.toml", "rb") as f:
     m = tomllib.load(f)
 assert m["id"] == "simon/hyprland-devices", m["id"]
-assert m["version"] == "0.2.1", m["version"]
+assert m["version"] == "0.2.2", m["version"]
 assert m["plugin_api"] == 43, m["plugin_api"]
 assert m["icon"] == "mouse", m["icon"]
 assert [s["key"] for s in m["setting"]] == ["settings_path", "config_path"]
