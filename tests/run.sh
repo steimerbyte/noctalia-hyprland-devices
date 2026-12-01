@@ -16,7 +16,7 @@ import tomllib
 with open("plugin.toml", "rb") as f:
     m = tomllib.load(f)
 assert m["id"] == "simon/hyprland-devices", m["id"]
-assert m["version"] == "0.2.0", m["version"]
+assert m["version"] == "0.2.1", m["version"]
 assert m["plugin_api"] == 43, m["plugin_api"]
 assert m["icon"] == "mouse", m["icon"]
 assert [s["key"] for s in m["setting"]] == ["settings_path", "config_path"]
@@ -27,6 +27,8 @@ for panel in m["panel"]:
 assert [w["entry"] for w in m["widget"]] == ["widget.luau", "widget-monitors.luau"], m["widget"]
 for s in m["setting"]:
     assert s["extensions"] == [".lua"], s
+entries = [e["id"] for kind in ("panel", "widget") for e in m.get(kind, [])]
+assert len(entries) == len(set(entries)), "duplicate entry id: %s" % entries
 print("ok   plugin.toml parses and names every entry")
 PY
 

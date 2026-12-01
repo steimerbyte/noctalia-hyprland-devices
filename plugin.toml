@@ -1,6 +1,6 @@
 id           = "simon/hyprland-devices"
 name         = "Hyprland Devices"
-version      = "0.2.0"
+version      = "0.2.1"
 plugin_api   = 43
 author       = "simon"
 license      = "MIT"
@@ -34,7 +34,7 @@ id    = "button"
 entry = "widget.luau"
 
 [[widget]]
-id    = "monitors"
+id    = "monitor-layout"
 entry = "widget-monitors.luau"
 
 [[panel]]
