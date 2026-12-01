@@ -1,13 +1,13 @@
 id           = "simon/hyprland-devices"
 name         = "Hyprland Devices"
-version      = "0.1.1"
+version      = "0.2.0"
 plugin_api   = 43
 author       = "simon"
 license      = "MIT"
 icon         = "mouse"
-description  = "Per-device mouse and touchpad settings for Hyprland's Lua config, applied through one generated file."
+description  = "Per-device mouse and touchpad settings for Hyprland's Lua config plus a kanshi monitor layout editor, applied through generated files and kanshictl."
 dependencies = ["hyprland", "lua", "util-linux"]
-tags         = ["hyprland", "panel", "bar", "input", "devices", "service", "utility"]
+tags         = ["hyprland", "panel", "bar", "input", "devices", "monitors", "kanshi", "service", "utility"]
 
 [[setting]]
 key             = "settings_path"
@@ -33,10 +33,22 @@ entry = "service.luau"
 id    = "button"
 entry = "widget.luau"
 
+[[widget]]
+id    = "monitors"
+entry = "widget-monitors.luau"
+
 [[panel]]
 id        = "panel"
 entry     = "panel.luau"
 width     = 960
 height    = 760
+placement = "floating"
+position  = "center"
+
+[[panel]]
+id        = "monitors"
+entry     = "monitors.luau"
+width     = 1120
+height    = 820
 placement = "floating"
 position  = "center"
