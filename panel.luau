@@ -297,7 +297,8 @@ local function numberInput(option, value)
     end,
     onSubmit = function(text)
       bump(option.key)
-      if apply(text) == nil then numberFocus[option.key] = true end
+      apply(text)
+      numberFocus[option.key] = true
       commit()
     end,
   })
