@@ -21,6 +21,7 @@ local manualOpen = false
 local dismissed = nil
 local lastApplied = nil
 local touchpadOpen = {}
+local numberRev, numberFocus = {}, {}
 local generation, generationAll = {}, 0
 local render
 
@@ -145,6 +146,17 @@ local function snap(option, text)
   return tonumber(string.format("%.4f", value))
 end
 
+-- Text that is a prefix of a number the user may still be typing ("", "-",
+-- "0.", "1e-"); anything else is rejected the moment it is typed.
+local function partialNumber(text)
+  local trimmed = tostring(text):match("^%s*(.-)%s*$")
+  if trimmed == "" or trimmed == "-" or trimmed == "+" or trimmed == "."
+    or trimmed == "-." or trimmed == "+." then return true end
+  return trimmed:match("^[-+]?%d+%.?%d*$") ~= nil
+    or trimmed:match("^[-+]?%.%d+$") ~= nil
+    or trimmed:match("^[-+]?%d+%.?%d*[eE][-+]?%d*$") ~= nil
+end
+
 local function isBusy()
   local status = txn.status
   return status == "applying" or status == "verifying" or status == "reverting"
@@ -256,6 +268,41 @@ local function enumSelector(option, value)
   })
 end
 
+-- Field next to the slider: same snap/clamp rules. Every parseable edit lands
+-- in the draft immediately, so leaving the field never loses it; Enter
+-- normalizes the text, unparseable text reverts to the draft value.
+local function numberInput(option, value)
+  local focus = numberFocus[option.key] == true
+  numberFocus[option.key] = nil
+  local function apply(text)
+    local nextValue = snap(option, text)
+    if nextValue == nil then return nil end
+    draftDevice(selected).settings[option.key] = nextValue
+    return nextValue
+  end
+  return ui.input({
+    key = gkey("n", option.key) .. "-" .. tostring(numberRev[option.key] or 0),
+    value = fmt(value),
+    width = 72,
+    controlSize = "sm",
+    focus = focus or nil,
+    onChange = function(text)
+      if apply(text) ~= nil then
+        commit()
+      elseif not partialNumber(text) then
+        numberFocus[option.key] = true
+        bump(option.key)
+        commit()
+      end
+    end,
+    onSubmit = function(text)
+      bump(option.key)
+      if apply(text) == nil then numberFocus[option.key] = true end
+      commit()
+    end,
+  })
+end
+
 local function slider(option, value)
   return ui.row({ gap = 8, align = "center", width = 300 }, {
     ui.slider({
@@ -270,17 +317,12 @@ local function slider(option, value)
         local nextValue = snap(option, text)
         if nextValue ~= nil then
           draftDevice(selected).settings[option.key] = nextValue
+          numberRev[option.key] = (numberRev[option.key] or 0) + 1
           commit()
         end
       end,
     }),
-    ui.label({
-      text = fmt(value),
-      width = 56,
-      textAlign = "end",
-      color = "on_surface_variant",
-      fontSize = 12,
-    }),
+    numberInput(option, value),
   })
 end
 

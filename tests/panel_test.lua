@@ -114,6 +114,14 @@ local function find(kind, predicate)
   return found
 end
 
+local function findIn(root, kind, predicate)
+  local found = nil
+  walk(root, function(node)
+    if found == nil and node.kind == kind and predicate(node.props or {}) then found = node end
+  end)
+  return found
+end
+
 
 env.onOpen()
 t.check("panel renders on open", host.rendered ~= nil)
@@ -159,6 +167,86 @@ t.check("discard exists", discard ~= nil)
 if discard ~= nil then discard.props.onClick() end
 t.equal("discard restores the saved draft", host.state["hd.draft"].devices["elan-mouse"], nil)
 t.equal("discard sends no request", host.state["hd.request"].op, "apply")
+
+-- Numeric rows: the read-only value is an editable field next to the slider.
+local sensitivityRow = find("row", function(p) return p.key == "opt-sensitivity" end)
+t.check("sensitivity row exists", sensitivityRow ~= nil)
+local sensitivityOverride = findIn(sensitivityRow, "button", function(p) return p.text == "ui.override" end)
+t.check("sensitivity override exists", sensitivityOverride ~= nil)
+if sensitivityOverride ~= nil then sensitivityOverride.props.onClick() end
+
+local function sensitivityValue()
+  return host.state["hd.draft"].devices["elan-mouse"].settings.sensitivity
+end
+local function sensitivityInput()
+  return find("input", function(p) return tostring(p.key):find("sensitivity", 1, true) ~= nil end)
+end
+local function sensitivitySlider()
+  return find("slider", function(p) return tostring(p.key):find("sensitivity", 1, true) ~= nil end)
+end
+
+t.check("sensitivity field exists", sensitivityInput() ~= nil)
+t.equal("field seeds the inherited value", sensitivityInput() and sensitivityInput().props.value, "0.5")
+local requestBeforeNumber = host.state["hd.request"].op
+
+sensitivityInput().props.onChange("0.25")
+t.equal("typing writes the draft", sensitivityValue(), 0.25)
+t.equal("typing moves the slider", sensitivitySlider() and sensitivitySlider().props.value, 0.25)
+t.equal("typing sends no request", host.state["hd.request"].op, requestBeforeNumber)
+
+sensitivityInput().props.onChange("7")
+t.equal("typing clamps to the field max", sensitivityValue(), 1)
+t.equal("slider follows the clamp", sensitivitySlider() and sensitivitySlider().props.value, 1)
+
+sensitivityInput().props.onChange("0.1234")
+t.equal("typing snaps to the field step", sensitivityValue(), 0.12)
+
+local treeBeforePartial = host.rendered
+sensitivityInput().props.onChange("")
+t.check("incomplete text leaves the field alone", host.rendered == treeBeforePartial)
+t.equal("incomplete text keeps the draft", sensitivityValue(), 0.12)
+
+sensitivityInput().props.onChange("abc")
+t.equal("invalid text keeps the draft", sensitivityValue(), 0.12)
+t.equal("invalid text restores the field", sensitivityInput() and sensitivityInput().props.value, "0.12")
+t.equal("rejected text keeps keyboard focus", sensitivityInput() and sensitivityInput().props.focus, true)
+t.equal("invalid text sends no request", host.state["hd.request"].op, requestBeforeNumber)
+
+sensitivityInput().props.onChange("-0.4")
+t.equal("negative typing writes the draft", sensitivityValue(), -0.4)
+sensitivityInput().props.onSubmit("-0.4")
+t.equal("Enter commits the typed value", sensitivityValue(), -0.4)
+t.equal("Enter re-seeds the canonical text", sensitivityInput() and sensitivityInput().props.value, "-0.4")
+sensitivityInput().props.onSubmit("oops")
+t.equal("Enter with invalid text keeps the draft", sensitivityValue(), -0.4)
+t.equal("Enter with invalid text restores the field", sensitivityInput() and sensitivityInput().props.value, "-0.4")
+
+sensitivitySlider().props.onChange("-0.33")
+t.equal("slider writes the draft", sensitivityValue(), -0.33)
+t.equal("slider re-seeds the field", sensitivityInput() and sensitivityInput().props.value, "-0.33")
+
+local sensitivityUndo = findIn(find("row", function(p) return p.key == "opt-sensitivity" end), "button",
+  function(p) return p.glyph == "arrow-back-up" end)
+t.check("sensitivity undo exists", sensitivityUndo ~= nil)
+if sensitivityUndo ~= nil then sensitivityUndo.props.onClick() end
+t.equal("undo removes the override", sensitivityValue(), nil)
+t.check("undo restores the inherited value", find("label", function(p) return p.text == "0.5" end) ~= nil)
+
+-- Every numeric row gets the field, with that option's own min/max/step.
+local scrollRow = find("row", function(p) return p.key == "opt-scroll_factor" end)
+local scrollOverride = findIn(scrollRow, "button", function(p) return p.text == "ui.override" end)
+t.check("scroll factor override exists", scrollOverride ~= nil)
+if scrollOverride ~= nil then scrollOverride.props.onClick() end
+local scrollInput = find("input", function(p) return tostring(p.key):find("scroll_factor", 1, true) ~= nil end)
+t.check("scroll factor field exists", scrollInput ~= nil)
+if scrollInput ~= nil then scrollInput.props.onChange("150") end
+t.equal("scroll factor clamps to its own max",
+  host.state["hd.draft"].devices["elan-mouse"].settings.scroll_factor, 100)
+local scrollUndo = findIn(find("row", function(p) return p.key == "opt-scroll_factor" end), "button",
+  function(p) return p.glyph == "arrow-back-up" end)
+if scrollUndo ~= nil then scrollUndo.props.onClick() end
+t.equal("scroll factor undo leaves no override",
+  host.state["hd.draft"].devices["elan-mouse"].settings.scroll_factor, nil)
 
 local mouseRow = find("row", function(p) return p.key == "dev-elan-mouse" end)
 t.check("device row exists", mouseRow ~= nil)
