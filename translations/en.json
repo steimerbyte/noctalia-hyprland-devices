@@ -13,7 +13,33 @@
     "config_path": {
       "label": "Hyprland Lua config",
       "description": "The hyprland.lua that gets the require line during setup."
+    },
+    "keep_seconds": {
+      "label": "Keep window (seconds)",
+      "description": "How long a monitor layout stays reversible after Apply. 5 to 120; no confirmation within this window rolls kanshi back."
+    },
+    "refresh_seconds": {
+      "label": "Refresh interval (seconds)",
+      "description": "How often the service re-reads devices and monitors while nothing else runs. 10 to 600."
+    },
+    "default_sensitivity": {
+      "label": "Sensitivity for new devices (percent)",
+      "description": "Seeded into the draft when a device is detected for the first time. -100 to 100; 0 keeps inheriting the Hyprland default."
     }
+  },
+  "launcher": {
+    "devices": {
+      "title": "Mouse and Touchpad Settings",
+      "subtitle": "Per-device pointer settings, applied through Hyprland's Lua config"
+    },
+    "monitors": {
+      "title": "Monitor Layout",
+      "subtitle": "Arrange displays and write the kanshi profile"
+    }
+  },
+  "tile": {
+    "none": "No devices",
+    "unavailable": "Unavailable"
   },
   "ui": {
     "device_default": "Device default",

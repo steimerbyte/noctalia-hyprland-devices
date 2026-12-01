@@ -16,6 +16,7 @@ local host = {
   rendered = nil,
   closed = false,
   clipboard = nil,
+  config = {},
 }
 
 local saved = {
@@ -49,6 +50,7 @@ host.state["hd.draft"] = { devices = copy(saved.devices) }
 
 local fake = {
   tr = function(key) return key end,
+  getConfig = function(key) return host.config[key] end,
   getenv = function() return "/home/test" end,
   copyToClipboard = function(text, mime)
     host.clipboard = { text = text, mime = mime }
@@ -303,6 +305,29 @@ local discardEmpty = find("button", function(p) return p.text == "ui.discard" en
 t.check("discard exists after the reset", discardEmpty ~= nil)
 if discardEmpty ~= nil then discardEmpty.props.onClick() end
 t.check("empty state renders", find("label", function(p) return p.text == "ui.no_devices" end) ~= nil)
+
+-- A newly detected device starts at the configured sensitivity; 0 writes
+-- nothing and keeps inheriting the Hyprland default.
+host.config.default_sensitivity = -25
+fake.state.set("hd.devices", { items = { { name = "fresh-pad" } }, handwritten = {} })
+t.equal("new device seeds the configured sensitivity",
+  host.state["hd.draft"].devices["fresh-pad"].settings.sensitivity, -0.25)
+host.config.default_sensitivity = 0
+fake.state.set("hd.devices", { items = { { name = "other-pad" } }, handwritten = {} })
+t.equal("zero default leaves the new device alone",
+  host.state["hd.draft"].devices["other-pad"], nil)
+t.check("seeded device keeps its entry",
+  host.state["hd.draft"].devices["fresh-pad"].settings.sensitivity == -0.25)
+
+-- Discard stays discarded: a seeded device is not re-seeded until a reload.
+host.config.default_sensitivity = -25
+fake.state.set("hd.saved", { version = 1, revision = "", devices = {} })
+local discardSeeded = find("button", function(p) return p.text == "ui.discard" end)
+t.check("discard offered after seeding", discardSeeded ~= nil and discardSeeded.props.enabled == true)
+if discardSeeded ~= nil then discardSeeded.props.onClick() end
+t.equal("discard drops the seeded entry", host.state["hd.draft"].devices["fresh-pad"], nil)
+fake.state.set("hd.devices", { items = { { name = "fresh-pad" } }, handwritten = {} })
+t.equal("the seed does not return after discard", host.state["hd.draft"].devices["fresh-pad"], nil)
 
 env.onClose()
 t.check("close handled", true)

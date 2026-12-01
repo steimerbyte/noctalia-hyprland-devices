@@ -1,6 +1,6 @@
 id           = "simon/hyprland-devices"
 name         = "Hyprland Devices"
-version      = "0.2.2"
+version      = "0.2.3"
 plugin_api   = 43
 author       = "simon"
 license      = "MIT"
@@ -25,6 +25,33 @@ description_key = "settings.config_path.description"
 default         = "~/.config/hypr/hyprland.lua"
 extensions      = [".lua"]
 
+[[setting]]
+key             = "keep_seconds"
+type            = "int"
+label_key       = "settings.keep_seconds.label"
+description_key = "settings.keep_seconds.description"
+default         = 15
+min             = 5
+max             = 120
+
+[[setting]]
+key             = "refresh_seconds"
+type            = "int"
+label_key       = "settings.refresh_seconds.label"
+description_key = "settings.refresh_seconds.description"
+default         = 60
+min             = 10
+max             = 600
+
+[[setting]]
+key             = "default_sensitivity"
+type            = "int"
+label_key       = "settings.default_sensitivity.label"
+description_key = "settings.default_sensitivity.description"
+default         = 0
+min             = -100
+max             = 100
+
 [[service]]
 id    = "service"
 entry = "service.luau"
@@ -36,6 +63,27 @@ entry = "widget.luau"
 [[widget]]
 id    = "monitor-layout"
 entry = "widget-monitors.luau"
+
+# Control-center tile: opens the devices panel, shows the detected count.
+[[shortcut]]
+id    = "tile"
+entry = "tile.luau"
+
+# Launcher providers: "/devices" and "/monitors" open their panel, and the
+# keywords also hit in the unfiltered search.
+[[launcher_provider]]
+id                       = "open-devices"
+entry                    = "launcher-devices.luau"
+prefix                   = "devices"
+glyph                    = "mouse"
+include_in_global_search = true
+
+[[launcher_provider]]
+id                       = "open-monitors"
+entry                    = "launcher-monitors.luau"
+prefix                   = "monitors"
+glyph                    = "device-desktop"
+include_in_global_search = true
 
 [[panel]]
 id        = "panel"

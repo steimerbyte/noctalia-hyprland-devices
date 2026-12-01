@@ -238,6 +238,34 @@ kanshi-Config kopieren, `kanshictl reload`.
   [hyprland-settings](https://github.com/michael-retunzew/hyprland-settings)
   zuständig, oder die Handschrift.
 
+## Launcher, Kachel und Einstellungen
+
+Beide Panels hängen in der Noctalia-Oberfläche, nicht mehr in
+`.desktop`-Dateien:
+
+- `/devices` und `/monitors` öffnen das jeweilige Panel; die Präfixe stehen
+  in der `/`-Übersicht des Launchers. Mit
+  `include_in_global_search = true` treffen auch Freitextbegriffe wie
+  „maus“, „touchpad“, „sensitivity“, „bildschirm“, „layout“ oder „kanshi“.
+  Beim Tippen läuft keine Datei- oder D-Bus-Abfrage, nur ein Score pro
+  Suchbegriff.
+- Die Control-Center-Kachel `simon/hyprland-devices:tile` zeigt die Zahl der
+  erkannten Geräte (bzw. „Keine Geräte“) und öffnet beim Klick das
+  Geräte-Panel. Sie liest ausschließlich `noctalia.state`; fehlt der Service,
+  steht sie auf „Nicht verfügbar“ und ist deaktiviert. Einmalig hinzufügen
+  unter **Einstellungen → Control Center → Home-Shortcuts**.
+
+Drei pluginweite Einstellungen (`[[setting]]`, alle über
+`noctalia.getConfig` gelesen):
+
+| Key | Typ | Default | Grenzen | Wirkung |
+| --- | --- | --- | --- | --- |
+| `keep_seconds` | int | 15 | 5–120 | Bestätigungsfrist für ein angewandtes Monitor-Layout; ohne Keep rollt der Watchdog danach zurück. |
+| `refresh_seconds` | int | 60 | 10–600 | Intervall, in dem der Service Geräte und Monitore im Leerlauf neu liest. |
+| `default_sensitivity` | int (%) | 0 | −100–100 | Startwert für neu erkannte Geräte im Entwurf; `0` erbt weiter den Hyprland-Standard. |
+
+Änderungen greifen über `onConfigChanged` sofort, ohne Neustart.
+
 ## Prüfen und zurückrollen
 
 ```sh
@@ -285,12 +313,13 @@ Der Lauf prüft: alle `.lua`/`.luau`-Dateien mit `luac -p`, das Manifest,
 Katalog/Validierung/Migration, die generierte Datei (laden, Werte,
 Escaping, Feldfolge), beide Übersetzungsdateien, das Panel gegen eine
 Fake-UI, den Service gegen einen Fake-Host (Apply, Rollback bei Timeout und
-neuem Config-Fehler, Revert, Setup, Custom-Pfad, Refresh), die
+neuem Config-Fehler, Revert, Setup, Custom-Pfad, Refresh, Settings), die
 kanshi-Logik (`lib/monitor.luau`: Modi, Matching, Coverage, Geometrie,
 Profil-Umschreiben, Validierung, Verifikation), das Monitore-Panel gegen eine
-Fake-UI und den Service mit Monitor-Apply, Keep, Timeout-Rollback und
-Watchdog-Fallback. `lib/setup.lua` läuft gegen echte temporäre Configs. Stand
-2026-12-01: 614 Prüfungen, 0 Fehler.
+Fake-UI, den Service mit Monitor-Apply, Keep, Timeout-Rollback und
+Watchdog-Fallback, beide Launcher-Provider und die Kachel gegen einen
+Fake-Host. `lib/setup.lua` läuft gegen echte temporäre Configs. Stand
+2026-12-01: 659 Prüfungen, 0 Fehler.
 
 ## Getestet mit
 

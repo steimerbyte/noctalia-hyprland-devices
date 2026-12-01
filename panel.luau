@@ -92,6 +92,31 @@ local function seedDraft()
   store()
 end
 
+-- A device that was never saved starts at the configured sensitivity; 0
+-- means "keep inheriting the Hyprland default", which writes nothing.
+-- Seeded names are remembered so Discard stays discarded until a reload.
+local seededNames = {}
+
+local function seedNewDevices()
+  local percent = 0
+  if type(noctalia.getConfig) == "function" then
+    percent = tonumber(noctalia.getConfig("default_sensitivity")) or 0
+  end
+  if percent == 0 then return false end
+  draft.devices = draft.devices or {}
+  local seeded = false
+  for _, device in ipairs(live.items or {}) do
+    local name = deviceslib.normalizeName(device and device.name)
+    if name ~= nil and not seededNames[name]
+      and (saved.devices or {})[name] == nil and draft.devices[name] == nil then
+      seededNames[name] = true
+      draft.devices[name] = { settings = { sensitivity = percent / 100 } }
+      seeded = true
+    end
+  end
+  return seeded
+end
+
 if type(draft) ~= "table" or type(draft.devices) ~= "table" then seedDraft() end
 
 local function draftDevice(name)
@@ -1015,6 +1040,7 @@ end
 
 noctalia.state.watch("hd.devices", function(value)
   live = value or live
+  if seedNewDevices() then store() end
   render()
 end)
 noctalia.state.watch("hd.globals", function(value)
@@ -1050,6 +1076,7 @@ end)
 function onOpen()
   isOpen = true
   if type(draft) ~= "table" or type(draft.devices) ~= "table" then seedDraft() end
+  if seedNewDevices() then store() end
   send("refresh")
   render()
 end

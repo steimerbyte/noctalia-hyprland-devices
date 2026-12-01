@@ -43,7 +43,8 @@ local flatDe = flatten(de, "", {})
 local keys = {}
 local function add(key) keys[key] = true end
 
-for _, source in ipairs({ "panel.luau", "widget.luau", "service.luau", "monitors.luau", "widget-monitors.luau" }) do
+for _, source in ipairs({ "panel.luau", "widget.luau", "service.luau", "monitors.luau", "widget-monitors.luau",
+  "launcher-devices.luau", "launcher-monitors.luau", "tile.luau" }) do
   for key in read(source):gmatch('tr%("([^"]+)"') do
     -- Dynamic prefixes ("opt." .. key) are added from the catalog below.
     if not key:match("%.$") then add(key) end

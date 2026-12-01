@@ -26,10 +26,23 @@ local monitorlib = require("./lib/monitor.luau")
 
 local VERIFY_SECONDS = 5
 local SETUP_SECONDS = 6
-local KEEP_SECONDS = 15
 local WATCH_SLACK = 10
 local TICK_MS = 250
-local IDLE_MS = 60000
+
+-- Typed settings; the clamp keeps a hand-edited settings.toml from turning
+-- the update loop into a spin.
+local function intSetting(key, default, min, max)
+  local value = math.floor(tonumber(noctalia.getConfig(key)) or default)
+  if value < min then return min end
+  if value > max then return max end
+  return value
+end
+
+local function readKeepSeconds() return intSetting("keep_seconds", 15, 5, 120) end
+local function readIdleMs() return intSetting("refresh_seconds", 60, 10, 600) * 1000 end
+
+local KEEP_SECONDS = readKeepSeconds()
+local IDLE_MS = readIdleMs()
 
 local data = assert(noctalia.pluginDataDir())
 local pluginDir = noctalia.pluginDir() or "."
@@ -1083,6 +1096,9 @@ function update()
     pollSetup()
     return
   end
+  -- Idle: re-detect devices and monitors so a hotplug shows up without the
+  -- panel asking. refresh() publishes, it never touches the draft.
+  if not busy and not monBusy then refresh() end
   noctalia.setUpdateInterval(IDLE_MS)
 end
 
@@ -1155,4 +1171,10 @@ end
 -- open panel does not show a stale profile.
 function onOutputsChanged()
   refreshMonitors()
+end
+
+function onConfigChanged()
+  KEEP_SECONDS = readKeepSeconds()
+  IDLE_MS = readIdleMs()
+  if not busy and not monBusy then noctalia.setUpdateInterval(IDLE_MS) end
 end

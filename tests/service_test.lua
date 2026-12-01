@@ -341,6 +341,24 @@ t.equal("temp cleaned", host.files[GENERATED .. ".tmp"], nil)
 t.equal("interval back to idle", host.interval, 60000)
 t.check("backup path is published in saved", host.state["hd.saved"].lastBackup.prefix == prefix)
 
+-- ---------------------------------------------------------------- settings
+
+local cfg = { refresh_seconds = 30 }
+boot({ loaded = true, config = cfg })
+t.equal("idle interval follows refresh_seconds", host.interval, 30000)
+t.equal("boot leaves no process queued", #host.procs, 0)
+tick(101)
+t.check("idle tick re-detects devices",
+  take(function(argv) return argv[2] == "devices" end) ~= nil)
+
+cfg.refresh_seconds = 600
+host.env.onConfigChanged()
+t.equal("onConfigChanged re-reads the interval", host.interval, 600000)
+cfg.refresh_seconds = 1
+host.env.onConfigChanged()
+t.equal("refresh interval clamps to the manifest minimum", host.interval, 10000)
+
+
 -- ---------------------------------------------------------------- bad draft
 
 boot({ loaded = true })
@@ -748,6 +766,20 @@ finishMonitors(monitorsJson(3640, 1080))
 t.equal("mon verify reports pending", monStatus(), "pending")
 t.equal("mon verify countdown", host.state["hd.monTxn"].left, 15)
 t.equal("mon verify stops polling", host.interval, 250)
+
+-- The confirmation window is a setting, not a constant.
+bootMonitors({ files = { [KANSHI] = original }, config = { keep_seconds = 40 } })
+startMonitorApply(monitorDraft({ ["DP-6"] = { y = 1080 } }))
+tick(101)
+finishMonitors(monitorsJson(3640, 1080))
+t.equal("keep window follows keep_seconds", host.state["hd.monTxn"].left, 40)
+
+bootMonitors({ files = { [KANSHI] = original } })
+backup = startMonitorApply(monitorDraft({ ["DP-6"] = { y = 1080 } }))
+tick(101)
+finishMonitors(monitorsJson(3640, 1080))
+t.equal("keep window default", host.state["hd.monTxn"].left, 15)
+t.equal("mon verify stops polling again", host.interval, 250)
 
 request("monitors_keep")
 t.equal("mon keep applies", monStatus(), "applied")

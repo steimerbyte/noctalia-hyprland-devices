@@ -13,7 +13,33 @@
     "config_path": {
       "label": "Hyprland-Lua-Konfiguration",
       "description": "Die hyprland.lua, die beim Einrichten die require-Zeile bekommt."
+    },
+    "keep_seconds": {
+      "label": "Bestätigungsfrist (Sekunden)",
+      "description": "So lange bleibt ein Monitor-Layout nach dem Anwenden umkehrbar. 5 bis 120; ohne Bestätigung in dieser Frist rollt kanshi zurück."
+    },
+    "refresh_seconds": {
+      "label": "Aktualisierungsintervall (Sekunden)",
+      "description": "So oft liest der Service Geräte und Monitore neu, wenn sonst nichts läuft. 10 bis 600."
+    },
+    "default_sensitivity": {
+      "label": "Sensitivity für neue Geräte (Prozent)",
+      "description": "Wird in den Entwurf geschrieben, wenn ein Gerät zum ersten Mal erkannt wird. -100 bis 100; 0 erbt weiter den Hyprland-Standard."
     }
+  },
+  "launcher": {
+    "devices": {
+      "title": "Maus- und Touchpad-Einstellungen",
+      "subtitle": "Zeiger-Einstellungen pro Gerät, angewandt über Hyprlands Lua-Konfiguration"
+    },
+    "monitors": {
+      "title": "Monitor-Layout",
+      "subtitle": "Bildschirme anordnen und das kanshi-Profil schreiben"
+    }
+  },
+  "tile": {
+    "none": "Keine Geräte",
+    "unavailable": "Nicht verfügbar"
   },
   "ui": {
     "device_default": "Geräte-Standard",
